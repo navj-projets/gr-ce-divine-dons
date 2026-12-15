@@ -1,0 +1,183 @@
+
+const WAVE_BASE = "https://pay.wave.com/m/M_ci_BsVtsF_0PH8q/c/ci/?amount=";
+
+let selectedAmount = 500;
+
+const $ = id => document.getElementById(id);
+
+const formatMoney = n =>
+  new Intl.NumberFormat("fr-FR").format(n) + " FCFA";
+
+$("year").textContent = new Date().getFullYear();
+
+$("menuToggle").addEventListener("click", () => {
+  $("mainNav").classList.toggle("open");
+});
+
+document.querySelectorAll("#mainNav a").forEach(a => {
+  a.addEventListener("click", () =>
+    $("mainNav").classList.remove("open")
+  );
+});
+
+document.querySelectorAll("#amountGrid button").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedAmount = Number(button.dataset.amount);
+    $("customAmount").value = "";
+
+    document.querySelectorAll("#amountGrid button")
+      .forEach(b => b.classList.toggle("selected", b === button));
+  });
+});
+
+$("customAmount").addEventListener("input", () => {
+  const value = Number($("customAmount").value);
+
+  if (value > 0) {
+    selectedAmount = value;
+    document.querySelectorAll("#amountGrid button")
+      .forEach(b => b.classList.remove("selected"));
+  }
+});
+
+$("publicDonor").addEventListener("change", e => {
+  $("donorFields").classList.toggle("hidden", !e.target.checked);
+});
+
+$("payButton").addEventListener("click", () => {
+  const amount = Number($("customAmount").value || selectedAmount);
+
+  if (!Number.isInteger(amount) || amount < 100 || amount > 10000000) {
+    $("donStatus").textContent = "Montant invalide. Minimum : 100 FCFA.";
+    return;
+  }
+
+  const consent = $("publicDonor").checked;
+  const name = consent ? $("donorName").value.trim() : "Donateur anonyme";
+
+  if (consent && !name) {
+    $("donStatus").textContent = "Veuillez saisir votre nom.";
+    return;
+  }
+
+  const intent = {
+    amount,
+    name,
+    message: $("donorMessage").value.trim(),
+    consent,
+    createdAt: new Date().toISOString(),
+    status: "paiement à vérifier"
+  };
+
+  const intents = JSON.parse(
+    localStorage.getItem("gd_donation_intents") || "[]"
+  );
+
+  intents.push(intent);
+  localStorage.setItem("gd_donation_intents", JSON.stringify(intents));
+
+  $("donStatus").textContent =
+    "Ouverture de Wave. Conservez votre reçu de paiement.";
+
+  window.open(WAVE_BASE + encodeURIComponent(amount), "_blank", "noopener");
+});
+
+$("adminOpen").addEventListener("click", () => {
+  $("adminDialog").showModal();
+});
+
+$("adminLoginBtn").addEventListener("click", () => {
+  if ($("adminPassword").value === "GRACE-DEMO") {
+    $("adminLogin").classList.add("hidden");
+    $("adminTools").classList.remove("hidden");
+  } else {
+    alert("Code incorrect.");
+  }
+});
+
+$("showGalleryAdmin").addEventListener("click", () => {
+  $("galleryAdmin").classList.toggle("hidden");
+  $("adminDialog").close();
+  $("galerie").scrollIntoView({ behavior: "smooth" });
+});
+
+$("addMedia").addEventListener("click", () => {
+  const url = $("mediaUrl").value.trim();
+  const caption = $("mediaCaption").value.trim() || "Activité Grâce Divine";
+
+  if (!/^https:\/\/.+/i.test(url)) {
+    alert("Veuillez saisir une URL HTTPS valide.");
+    return;
+  }
+
+  const items = JSON.parse(localStorage.getItem("gd_gallery") || "[]");
+  items.push({ url, caption });
+  localStorage.setItem("gd_gallery", JSON.stringify(items));
+
+  renderGallery();
+  $("mediaUrl").value = "";
+  $("mediaCaption").value = "";
+});
+
+function renderGallery() {
+  const items = JSON.parse(localStorage.getItem("gd_gallery") || "[]");
+  const grid = $("galleryGrid");
+
+  grid.querySelectorAll("[data-added='true']")
+    .forEach(el => el.remove());
+
+  items.forEach(item => {
+    const figure = document.createElement("figure");
+    figure.dataset.added = "true";
+
+    if (/\.(mp4|webm)(\?.*)?$/i.test(item.url)) {
+      const video = document.createElement("video");
+      video.src = item.url;
+      video.controls = true;
+      video.playsInline = true;
+      video.className = "media-video";
+      figure.appendChild(video);
+    } else {
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = "Média ajouté : " + item.caption;
+      img.loading = "lazy";
+      figure.appendChild(img);
+    }
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = item.caption;
+    figure.appendChild(caption);
+    grid.appendChild(figure);
+  });
+}
+
+$("exportData").addEventListener("click", () => {
+  const data = {
+    donationIntents: JSON.parse(
+      localStorage.getItem("gd_donation_intents") || "[]"
+    ),
+    gallery: JSON.parse(localStorage.getItem("gd_gallery") || "[]")
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "grace-divine-donnees-locales.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$("clearLocal").addEventListener("click", () => {
+  if (confirm("Effacer les données locales ?")) {
+    localStorage.removeItem("gd_donation_intents");
+    localStorage.removeItem("gd_gallery");
+    renderGallery();
+  }
+});
+
+renderGallery();
