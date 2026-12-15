@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b4b">
+  <meta name="description" content="GRÂCE DIVINE — plateforme de solidarité et de soutien aux enfants.">
+  <title>GRÂCE DIVINE — Un geste, un sourire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline">Chaque geste compte. Merci de faire grandir l'espoir. ♥</div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Grâce Divine, accueil">
+      <span class="brand-mark">GD</span><span><b>GRÂCE DIVINE</b><small>DON & SOLIDARITÉ</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+    <nav id="mainNav">
+      <a href="#mission">Notre mission</a><a href="#besoins">Les besoins</a><a href="#galerie">Galerie</a>
+      <a href="#bienfaiteurs">Bienfaiteurs</a><a href="#contact">Contact</a>
+      <a class="nav-donate" href="#don">Faire un don</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow">UN GESTE PEUT TOUT CHANGER</span>
+        <h1>Ensemble, offrons<br><em>un avenir meilleur.</em></h1>
+        <p>Votre générosité peut contribuer à améliorer le quotidien des enfants accompagnés par l'Orphelinat Grâce Divine.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#don">Je fais un don <span>→</span></a><a class="btn btn-outline" href="#mission">Découvrir notre mission</a></div>
+        <div class="hero-note">Une solidarité de proximité, portée par des gestes concrets.</div>
+      </div>
+      <div class="hero-photo-note">Photo illustrative · non représentative des enfants de l'orphelinat</div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>100 %</strong><span>de votre geste mérite<br>une information claire</span></div>
+      <div><strong>À votre choix</strong><span>don public ou<br>anonyme</span></div>
+      <div><strong>En toute simplicité</strong><span>paiement Wave<br>par lien sécurisé</span></div>
+    </section>
+
+    <section class="section intro" id="mission">
+      <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=85" alt="Enfants réunis dans une activité éducative, photo illustrative">
+        <span class="image-label">Illustration — image d'ambiance</span>
+      </div>
+      <div class="intro-copy">
+        <span class="eyebrow green">NOTRE ENGAGEMENT</span>
+        <h2>Un peu de chacun,<br><em>beaucoup pour eux.</em></h2>
+        <p>La plateforme GRÂCE DIVINE a pour vocation de mobiliser les personnes de bonne volonté autour des besoins des enfants accompagnés par l'Orphelinat Grâce Divine.</p>
+        <p>Les contributions peuvent aider à soutenir des besoins essentiels comme l'alimentation, les fournitures scolaires, les vêtements, l'hygiène et les activités éducatives.</p>
+        <p class="notice"><b>Transparence :</b> cette plateforme est un canal de collecte et d'information. Les montants affichés comme dons reçus ne sont confirmés qu'après vérification effective du paiement. Les rapports et justificatifs seront publiés lorsqu'ils seront disponibles.</p>
+      </div>
+    </section>
+
+    <section class="needs section" id="besoins">
+      <div class="section-heading"><span class="eyebrow green">AGIR CONCRÈTEMENT</span><h2>Les besoins à soutenir</h2><p>Chaque contribution peut participer à une action utile. Les besoins prioritaires seront actualisés par l'administrateur.</p></div>
+      <div class="need-grid">
+        <article class="need-card"><div class="need-icon">🍲</div><h3>Alimentation</h3><p>Contribuer aux repas et aux produits alimentaires du quotidien.</p></article>
+        <article class="need-card"><div class="need-icon">📚</div><h3>Éducation</h3><p>Soutenir les fournitures scolaires, livres et apprentissages.</p></article>
+        <article class="need-card"><div class="need-icon">🧼</div><h3>Hygiène & santé</h3><p>Participer aux besoins d'hygiène et aux dépenses de santé.</p></article>
+        <article class="need-card"><div class="need-icon">👕</div><h3>Vêtements</h3><p>Aider à fournir des vêtements et des articles essentiels.</p></article>
+      </div>
+    </section>
+
+    <section class="don-section section" id="don">
+      <div class="don-panel">
+        <div class="don-copy"><span class="eyebrow">VOTRE GÉNÉROSITÉ COMPTE</span><h2>Faites un don<br><em>à votre mesure.</em></h2>
+          <p>Choisissez un montant puis poursuivez sur Wave. Vérifiez le nom du bénéficiaire et le montant avant de confirmer le paiement.</p>
+          <div class="payment-brand"><span class="wave-dot">W</span><span><b>Wave</b><small>Paiement via lien Wave</small></span></div>
+          <p class="small-print">Bénéficiaire indiqué par le lien : NAVJ BOUTIQUE. La plateforme ne prétend pas que ce bénéficiaire est l'orphelinat. Vérifiez les modalités de collecte et de transfert avant de contribuer.</p>
+        </div>
+        <div class="don-form">
+          <h3>Choisir ma contribution</h3>
+          <div class="amount-grid" id="amountGrid">
+            <button data-amount="100">100 F</button><button data-amount="500" class="selected">500 F</button>
+            <button data-amount="1000">1 000 F</button><button data-amount="5000">5 000 F</button>
+          </div>
+          <label for="customAmount">Ou saisir un montant (FCFA)</label>
+          <input id="customAmount" type="number" min="100" step="50" placeholder="Ex. 2 500">
+          <label class="check-row"><input type="checkbox" id="publicDonor"> J'accepte que mon nom et mon montant soient affichés publiquement.</label>
+          <div id="donorFields" class="hidden"><label for="donorName">Nom à afficher</label><input id="donorName" maxlength="60" placeholder="Votre nom ou prénom"></div>
+          <label for="donorMessage">Message de soutien (facultatif)</label><textarea id="donorMessage" rows="2" maxlength="240" placeholder="Un mot d'encouragement..."></textarea>
+          <button class="btn btn-primary full" id="payButton">Continuer avec Wave <span>→</span></button>
+          <p class="form-hint">Le choix public/anonyme est facultatif et n'affecte jamais le paiement. Aucun nom ne sera publié sans consentement explicite.</p>
+          <p class="form-hint" id="donStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galerie">
+      <div class="section-heading"><span class="eyebrow green">LA SOLIDARITÉ EN IMAGES</span><h2>Galerie & activités</h2><p>Images d'illustration en attendant l'ajout de photos et vidéos réelles autorisées de l'orphelinat.</p></div>
+      <div class="gallery-grid" id="galleryGrid">
+        <figure><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85" alt="Enfant souriant, photo illustrative"><figcaption>Grandir avec espoir <small>Image illustrative</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Salle de classe, photo illustrative"><figcaption>Apprendre et s'épanouir <small>Image illustrative</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Enfants en activité, photo illustrative"><figcaption>Le bonheur du partage <small>Image illustrative</small></figcaption></figure>
+      </div>
+      <div class="gallery-admin hidden" id="galleryAdmin">
+        <h3>Ajouter un média (sur cet appareil uniquement)</h3><p>Pour une publication permanente sur tous les appareils, connecter un stockage et une base de données sécurisés.</p>
+        <input id="mediaUrl" type="url" placeholder="URL publique de l'image ou vidéo"><input id="mediaCaption" placeholder="Légende">
+        <button class="btn btn-primary" id="addMedia">Ajouter à la galerie locale</button>
+      </div>
+    </section>
+
+    <section class="section supporters" id="bienfaiteurs">
+      <div class="section-heading"><span class="eyebrow green">MERCI POUR VOTRE SOLIDARITÉ</span><h2>Mur des bienfaiteurs</h2><p>Seules les personnes ayant expressément accepté l'affichage peuvent apparaître ici. Les dons affichés ici sont des déclarations locales et ne constituent pas une preuve de paiement.</p></div>
+      <div id="supporterList" class="supporter-list"><p class="empty-state">Les bienfaiteurs qui choisiront d'être visibles apparaîtront ici après vérification et publication.</p></div>
+    </section>
+
+    <section class="contact-band" id="contact">
+      <div><span class="eyebrow">UNE QUESTION ?</span><h2>Nous sommes à votre écoute.</h2><p>Contactez-nous pour obtenir des informations complémentaires sur la collecte et les modalités de soutien.</p></div>
+      <div class="contact-actions"><a class="btn btn-light" href="https://wa.me/2250564939858" target="_blank" rel="noopener">WhatsApp : 05 64 93 98 58</a><a href="mailto:navjboutique@gmail.com">navjboutique@gmail.com</a><a href="mailto:navjboutique225@gmail.com">navjboutique225@gmail.com</a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#accueil"><span class="brand-mark">GD</span><span><b>GRÂCE DIVINE</b><small>DON & SOLIDARITÉ</small></span></a><p>© <span id="year"></span> GRÂCE DIVINE. Tous droits réservés.</p><button class="admin-link" id="adminOpen">Administration</button></footer>
+
+  <dialog id="adminDialog" class="admin-dialog">
+    <form method="dialog" class="dialog-head"><div><span class="eyebrow green">ESPACE DE GESTION LOCAL</span><h2>Administration</h2></div><button class="close-dialog" aria-label="Fermer">×</button></form>
+    <div id="adminLogin"><p>Cette démo ne dispose pas encore d'une authentification serveur. Ne saisissez pas de mot de passe réel ici.</p><label for="adminPassword">Code de démonstration</label><input id="adminPassword" type="password" placeholder="Code local"><button class="btn btn-primary full" id="adminLoginBtn" type="button">Ouvrir la démo</button><small>Code de démonstration : GRACE-DEMO</small></div>
+    <div id="adminTools" class="hidden"><p class="notice">Mode local uniquement : les modifications restent dans ce navigateur et ne sont pas synchronisées. Ne stockez pas de données sensibles ici.</p><button class="btn btn-primary" id="showGalleryAdmin" type="button">Gérer la galerie locale</button><button class="btn btn-outline-dark" id="exportData" type="button">Exporter les données locales</button><button class="btn btn-outline-dark" id="clearLocal" type="button">Effacer les données locales</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
